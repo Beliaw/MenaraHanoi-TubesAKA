@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Penjaga Menara Hanoi: Loop vs Klon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Penjaga Menara Hanoi</h1>
+        <p>
+          Dua robot, satu menara. Loop memindahkan piringan dengan pengulangan, Klon dengan memanggil dirinya sendiri. Siapa yang lebih cepat?
+          Nah, jumlah piringan (n) di sini diambil dari jumlah level kategori/sub-kategori produk di Amazon Products Dataset 2023.
+          Tenang, datasetnya cuma dipakai buat patokan skala n, bukan buat meniru bisnis katalog produk.
+        </p>
+      </div>
+      <div id="heroBoard" aria-hidden="true"></div>
+    </header>
+
+    <section class="card">
+      <h2>1. Pilih jagoanmu</h2>
+      <div class="pick-grid" id="pickGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Arena: tonton piringan bergerak</h2>
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="levelSlider">
+            Level (n): <span id="levelValue">4</span> piringan, <span id="levelMoves">15</span> langkah
+          </label>
+          <input type="range" id="levelSlider" min="1" max="8" value="4">
+        </div>
+        <button class="btn-primary" id="playButton">Mainkan</button>
+      </div>
+      <p class="hint">n = jumlah level kategori. Animasi dibatasi sampai n = 8. Untuk n besar, pakai papan skor di bawah.</p>
+      <div class="arena" id="arena"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Papan skor: uji kecepatan</h2>
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="sizesInput">Ukuran input n (pisahkan dengan koma)</label>
+          <input type="text" id="sizesInput" value="1, 3, 5, 8, 10, 12, 14, 16, 18, 20, 22, 24" inputmode="numeric">
+        </div>
+        <button class="btn-primary" id="runButton">Jalankan</button>
+      </div>
+      <div class="preset-chips" id="presetChips"></div>
+      <p class="hint">Rentang n yang diterima: 1 sampai 26. Setiap waktu adalah rata-rata dari beberapa eksekusi untuk n kecil.</p>
+      <div class="error-text" id="errorMessage" role="alert"></div>
+      <div class="progress" id="progressBar"><div class="progress-fill"></div></div>
+      <div class="table-wrap" style="margin-top: 10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>n</th>
+              <th>Langkah (2<sup>n</sup> - 1)</th>
+              <th class="text-iter">Loop, iteratif (ms)</th>
+              <th class="text-rec">Klon, rekursif (ms)</th>
+              <th>Rasio Klon/Loop</th>
+              <th>Pemenang</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="6" style="text-align: left; color: var(--mute);">Belum ada skor. Tentukan n lalu tekan Jalankan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Kurva pertumbuhan</h2>
+      <div class="legend">
+        <span><i style="background: var(--it);"></i>Loop (iteratif)</span>
+        <span><i style="background: var(--rc);"></i>Klon (rekursif)</span>
+        <label style="font-weight: 400; display: flex; gap: 6px; align-items: center;">
+          <input type="checkbox" id="logScaleToggle" checked> Skala log pada sumbu y
+        </label>
+      </div>
+      <canvas id="chartCanvas" role="img" aria-label="Grafik running time Loop dan Klon terhadap n"></canvas>
+      <p class="hint">Dengan skala log, pertumbuhan eksponensial tampak sebagai garis yang hampir lurus.</p>
+    </section>
+
+    
+
+    <section class="card">
+      <h2>Kelas kompleksitas</h2>
+      <p style="margin: 0;">
+        Kedua robot memindahkan 2<sup>n</sup> - 1 piringan, jadi keduanya berada di kelas <code>O(2<sup>n</sup>)</code>.
+        Klon mengikuti relasi <code>T(n) = 2T(n - 1) + 1</code>.
+        Loop menjalankan 2<sup>n</sup> - 1 iterasi dengan pola siklik tiga tiang.
+        Selisih waktu berasal dari overhead pemanggilan fungsi pada versi rekursif.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
